@@ -1,0 +1,19 @@
+{
+  "filas_entrada": 243924,
+  "filas_validas": 243132,
+  "filas_cuarentena": 792,
+  "cuarentena_por_motivo": {
+    "fecha_invalida": 136,
+    "fuera_periodo_24m": 5,
+    "localidad_invalida": 651
+  },
+  "duplicados_exactos_validos_conservados": 4150,
+  "conservacion_verificada": true,
+  "broadcast_hash_join_verificado": true,
+  "shuffle_partitions_usado": 20,
+  "particiones_fisicas_anio_mes": 24,
+  "tipos_fuera_catalogo_base": [],
+  "silver_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/silver/sies_silver_parquet",
+  "quarantine_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/quarantine/cuarentena_u5.jsonl",
+  "physical_plan_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/gold/spark_physical_plan.txt"
+}

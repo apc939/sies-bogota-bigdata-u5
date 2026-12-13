@@ -1,0 +1,661 @@
+{
+  "total_months": 24,
+  "total_raw_rows": 243924,
+  "total_raw_bytes": 26971471,
+  "excluded_ckan_duplicate": {
+    "resource_prefix": "9b317edd",
+    "ckan_title": "LLAMADAS DE URGENCIAS Y EMERGENCIAS LINEA 123 - SALUD OCTUBRE 2024",
+    "reason": "El recurso apunta erróneamente a llamadas_123_noviembre_2024.csv."
+  },
+  "files": [
+    {
+      "month": "2024-11",
+      "resource_prefix": "9b049035",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2024-11.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2024-11.csv",
+      "sha256": "9600e21e66f83f062c375acfab33eec9d7a4c4457420e31b38ba921a8c74cb84",
+      "raw_bytes": 1124556,
+      "raw_rows": 11159,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "PRIORIDAD FINAL -> PRIORIDAD_FINAL",
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2024-12",
+      "resource_prefix": "de7ecbce",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2024-12.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2024-12.csv",
+      "sha256": "17560bd14afd55de006e85a6ee729f6acf61b8eae8501467d2c07884abd7992d",
+      "raw_bytes": 1395024,
+      "raw_rows": 12035,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIl",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-01",
+      "resource_prefix": "336e467e",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-01.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-01.csv",
+      "sha256": "eb623bf93f48ab8ce24edaee4ce1b3ff16b328f5e051c8e3f75837791bfe72e6",
+      "raw_bytes": 1159028,
+      "raw_rows": 10246,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-02",
+      "resource_prefix": "75bfeee8",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-02.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-02.csv",
+      "sha256": "ff5cd15906e51dc28023f41cbf02e1129d7233b6287c23faa768bd7c09d3eb54",
+      "raw_bytes": 1187705,
+      "raw_rows": 10497,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-03",
+      "resource_prefix": "f9e22870",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-03.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-03.csv",
+      "sha256": "04986ce8129e2409c8ca85540afcea73acbe7c92a5b30bea5091f16349937003",
+      "raw_bytes": 1296660,
+      "raw_rows": 11626,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-04",
+      "resource_prefix": "9867ba1a",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-04.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-04.csv",
+      "sha256": "728391dc784342d98324b20c0d27ab4efba234de1764bafb12874f216211f8f4",
+      "raw_bytes": 1197380,
+      "raw_rows": 10706,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-05",
+      "resource_prefix": "a71dc0c9",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-05.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-05.csv",
+      "sha256": "470cdc772fe51763068fb1e5354752153d6ec0d404938abaf270238281d618ad",
+      "raw_bytes": 1197749,
+      "raw_rows": 10703,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-06",
+      "resource_prefix": "15b8faf8",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-06.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-06.csv",
+      "sha256": "f5a8e8b796cda99816a1bd33e5b728e48200d332c354a34d8b6c98eb9960fc7a",
+      "raw_bytes": 1088444,
+      "raw_rows": 9766,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-07",
+      "resource_prefix": "fa221f24",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-07.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-07.csv",
+      "sha256": "0081f1f9003d3f9e5aafae54f4a37bf0513d2c84e51b54970e6b5b91017af8ae",
+      "raw_bytes": 1088703,
+      "raw_rows": 9868,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-08",
+      "resource_prefix": "d164dfcc",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-08.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-08.csv",
+      "sha256": "7e36b9e5a9a3006398d01853d8afe8edeedc468e463c4d855ed4ae8201d2b697",
+      "raw_bytes": 1159586,
+      "raw_rows": 10603,
+      "encoding_detected": "latin-1",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding latin-1 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-09",
+      "resource_prefix": "8271e353",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2025-09.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-09.csv",
+      "sha256": "30937faaff36eed95272bea7ba696135db12959a358d2db5976bf828d3e5a6f0",
+      "raw_bytes": 1291637,
+      "raw_rows": 11433,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-10",
+      "resource_prefix": "9b5c7c88",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2025-10.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-10.csv",
+      "sha256": "f4c25e1409b43d6e7de9e8aa3b9750a1a0eb369092e292207313c0c388349495",
+      "raw_bytes": 1222585,
+      "raw_rows": 11008,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-11",
+      "resource_prefix": "10a8de48",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2025-11.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-11.csv",
+      "sha256": "4ad333976cadd89b91fab05b25bcbc569618fc5e09b19acaec1cc166563d90d3",
+      "raw_bytes": 1223380,
+      "raw_rows": 10946,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2025-12",
+      "resource_prefix": "ec265b8a",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2025-12.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2025-12.csv",
+      "sha256": "d43a793b87c403cc600c7245fdba022e6c5ee03ec6e130be9293b7e95dbd92a3",
+      "raw_bytes": 1163951,
+      "raw_rows": 10400,
+      "encoding_detected": "latin-1",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding latin-1 -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-01",
+      "resource_prefix": "7fe6ef19",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-01.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-01.csv",
+      "sha256": "de251523814d9d5b4886e8dce98458b16ebe77ed1c0e4e74b098fd8bc0320042",
+      "raw_bytes": 1068026,
+      "raw_rows": 9450,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-02",
+      "resource_prefix": "23e406bd",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-02.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-02.csv",
+      "sha256": "4348eafdee00215fb5433e80d52444e7f3bed36af20a79955253534c53240426",
+      "raw_bytes": 1003837,
+      "raw_rows": 8963,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-03",
+      "resource_prefix": "0064be65",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-03.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-03.csv",
+      "sha256": "21e527c5b5c367c6ee9f589c649b63e2c316596eabd930152138904bb075c71d",
+      "raw_bytes": 1012053,
+      "raw_rows": 9862,
+      "encoding_detected": "latin-1",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding latin-1 -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-04",
+      "resource_prefix": "af4ea695",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-04.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-04.csv",
+      "sha256": "b6c9f27140d226089658ac64c7a10436c5eced1ecf72bb1c23d22d7cc2e1d56d",
+      "raw_bytes": 988992,
+      "raw_rows": 9310,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-05",
+      "resource_prefix": "1cc2aefb",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-05.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-05.csv",
+      "sha256": "abb20f1dff2502a8469de49ca4a9f2cc3156329f4410685de993a4555b8b4862",
+      "raw_bytes": 980402,
+      "raw_rows": 9281,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-06",
+      "resource_prefix": "04a15ba0",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-06.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-06.csv",
+      "sha256": "4c802c1b1448841f4167e493a4cee7285567005de87aeca4b7d845eb4787d66c",
+      "raw_bytes": 969209,
+      "raw_rows": 9206,
+      "encoding_detected": "cp850",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding cp850 -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-07",
+      "resource_prefix": "e2b98357",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-07.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-07.csv",
+      "sha256": "21cbe766616d324086a26d91b337cbc3bf89e42585f2ffd0efb218d574b27589",
+      "raw_bytes": 1011718,
+      "raw_rows": 8965,
+      "encoding_detected": "utf-8-sig",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding utf-8-sig -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-08",
+      "resource_prefix": "a79acb9e",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-08.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-08.csv",
+      "sha256": "c421fe9d75edc4ed6da2afa153fe6c51e6576f371b4d140046aec57b66e5b2e1",
+      "raw_bytes": 1036327,
+      "raw_rows": 9204,
+      "encoding_detected": "utf-8-sig",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding utf-8-sig -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-09",
+      "resource_prefix": "39f0e478",
+      "origin": "u3_readonly",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U3_almacenamiento_y_pipelines/Actividad 3/Datos/raw/SIES_2026-09.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-09.csv",
+      "sha256": "face37df8c67912796511f9e6392d2a12dc139c91360eac1dfa46490aedd32d2",
+      "raw_bytes": 1047407,
+      "raw_rows": 9265,
+      "encoding_detected": "utf-8-sig",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding utf-8-sig -> utf-8"
+      ]
+    },
+    {
+      "month": "2026-10",
+      "resource_prefix": "348c4abb",
+      "origin": "raw_cache",
+      "raw_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/raw/SIES_2026-10.csv",
+      "staging_path": "/Users/apc939/PARA Drive/maestria_AA/herramientas_big_data/U5_caso_practico_integrado_final/sies-bogota-bigdata-u5/data/staging/SIES_2026-10.csv",
+      "sha256": "14f42e4975c613bfee601b0b2abe6c25db2974a2c5e2371864e927fbc901661d",
+      "raw_bytes": 1057112,
+      "raw_rows": 9422,
+      "encoding_detected": "utf-8-sig",
+      "delimiter_detected": ";",
+      "original_columns": [
+        "NUMERO_INCIDENTE",
+        "FECHA_INICIO_DESPLAZAMIENTO_MOVIL",
+        "CODIGO_LOCALIDAD",
+        "LOCALIDAD",
+        "EDAD",
+        "UNIDAD",
+        "GENERO",
+        "TIPO_INCIDENTE",
+        "PRIORIDAD_FINAL",
+        "RECEPCION"
+      ],
+      "schema_drift_notes": [
+        "Encoding utf-8-sig -> utf-8"
+      ]
+    }
+  ]
+}

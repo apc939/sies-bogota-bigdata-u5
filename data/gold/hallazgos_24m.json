@@ -1,0 +1,330 @@
+{
+  "total_registros": 243132,
+  "dias_calendario": 730,
+  "promedio_diario_global": 333.06,
+  "pico_horario": {
+    "hora_pico": 10,
+    "registros_pico": 17710,
+    "pct_total": 7.28,
+    "hora_valle": 5,
+    "registros_valle": 4143,
+    "razon_pico_valle": 4.27
+  },
+  "dia_semana": {
+    "mayor_promedio": {
+      "dia": "Vie",
+      "promedio": 339.71,
+      "mediana": 338.0,
+      "registros": 35670,
+      "dias": 105
+    },
+    "menor_promedio": {
+      "dia": "Mar",
+      "promedio": 329.74,
+      "mediana": 325.5,
+      "registros": 34293,
+      "dias": 104
+    }
+  },
+  "mensual_yoy": {
+    "mes_mayor_promedio": {
+      "anio_mes": "2024-12",
+      "promedio_diario": 384.48,
+      "registros": 11919
+    },
+    "mes_menor_promedio": {
+      "anio_mes": "2026-07",
+      "promedio_diario": 289.26,
+      "registros": 8967
+    },
+    "registros_anio_1": 129024,
+    "registros_anio_2": 114108,
+    "variacion_yoy_pct": -11.56,
+    "comparativo_mensual": [
+      {
+        "orden": 1,
+        "mes_corto": "Nov",
+        "ym_y1": "2024-11",
+        "ym_y2": "2025-11",
+        "registros_y1": 11000,
+        "registros_y2": 10932,
+        "promedio_y1": 366.67,
+        "promedio_y2": 364.4,
+        "variacion_pct": -0.62
+      },
+      {
+        "orden": 2,
+        "mes_corto": "Dic",
+        "ym_y1": "2024-12",
+        "ym_y2": "2025-12",
+        "registros_y1": 11919,
+        "registros_y2": 10334,
+        "promedio_y1": 384.48,
+        "promedio_y2": 333.35,
+        "variacion_pct": -13.3
+      },
+      {
+        "orden": 3,
+        "mes_corto": "Ene",
+        "ym_y1": "2025-01",
+        "ym_y2": "2026-01",
+        "registros_y1": 10230,
+        "registros_y2": 9429,
+        "promedio_y1": 330.0,
+        "promedio_y2": 304.16,
+        "variacion_pct": -7.83
+      },
+      {
+        "orden": 4,
+        "mes_corto": "Feb",
+        "ym_y1": "2025-02",
+        "ym_y2": "2026-02",
+        "registros_y1": 10497,
+        "registros_y2": 8962,
+        "promedio_y1": 374.89,
+        "promedio_y2": 320.07,
+        "variacion_pct": -14.62
+      },
+      {
+        "orden": 5,
+        "mes_corto": "Mar",
+        "ym_y1": "2025-03",
+        "ym_y2": "2026-03",
+        "registros_y1": 11624,
+        "registros_y2": 9832,
+        "promedio_y1": 374.97,
+        "promedio_y2": 317.16,
+        "variacion_pct": -15.42
+      },
+      {
+        "orden": 6,
+        "mes_corto": "Abr",
+        "ym_y1": "2025-04",
+        "ym_y2": "2026-04",
+        "registros_y1": 10709,
+        "registros_y2": 9299,
+        "promedio_y1": 356.97,
+        "promedio_y2": 309.97,
+        "variacion_pct": -13.17
+      },
+      {
+        "orden": 7,
+        "mes_corto": "May",
+        "ym_y1": "2025-05",
+        "ym_y2": "2026-05",
+        "registros_y1": 10636,
+        "registros_y2": 9280,
+        "promedio_y1": 343.1,
+        "promedio_y2": 299.35,
+        "variacion_pct": -12.75
+      },
+      {
+        "orden": 8,
+        "mes_corto": "Jun",
+        "ym_y1": "2025-06",
+        "ym_y2": "2026-06",
+        "registros_y1": 9704,
+        "registros_y2": 9211,
+        "promedio_y1": 323.47,
+        "promedio_y2": 307.03,
+        "variacion_pct": -5.08
+      },
+      {
+        "orden": 9,
+        "mes_corto": "Jul",
+        "ym_y1": "2025-07",
+        "ym_y2": "2026-07",
+        "registros_y1": 9791,
+        "registros_y2": 8967,
+        "promedio_y1": 315.84,
+        "promedio_y2": 289.26,
+        "variacion_pct": -8.42
+      },
+      {
+        "orden": 10,
+        "mes_corto": "Ago",
+        "ym_y1": "2025-08",
+        "ym_y2": "2026-08",
+        "registros_y1": 10580,
+        "registros_y2": 9203,
+        "promedio_y1": 341.29,
+        "promedio_y2": 296.87,
+        "variacion_pct": -13.02
+      },
+      {
+        "orden": 11,
+        "mes_corto": "Sep",
+        "ym_y1": "2025-09",
+        "ym_y2": "2026-09",
+        "registros_y1": 11371,
+        "registros_y2": 9260,
+        "promedio_y1": 379.03,
+        "promedio_y2": 308.67,
+        "variacion_pct": -18.56
+      },
+      {
+        "orden": 12,
+        "mes_corto": "Oct",
+        "ym_y1": "2025-10",
+        "ym_y2": "2026-10",
+        "registros_y1": 10963,
+        "registros_y2": 9399,
+        "promedio_y1": 353.65,
+        "promedio_y2": 303.19,
+        "variacion_pct": -14.27
+      }
+    ]
+  },
+  "territorial": {
+    "top3": [
+      {
+        "localidad": "Kennedy",
+        "registros": 34596,
+        "pct": 14.23
+      },
+      {
+        "localidad": "Engativá",
+        "registros": 25154,
+        "pct": 10.35
+      },
+      {
+        "localidad": "Suba",
+        "registros": 24312,
+        "pct": 10.0
+      }
+    ],
+    "top3_share_pct": 34.57,
+    "top10": [
+      {
+        "localidad": "Kennedy",
+        "registros": 34596,
+        "pct": 14.23
+      },
+      {
+        "localidad": "Engativá",
+        "registros": 25154,
+        "pct": 10.35
+      },
+      {
+        "localidad": "Suba",
+        "registros": 24312,
+        "pct": 10.0
+      },
+      {
+        "localidad": "Bosa",
+        "registros": 18889,
+        "pct": 7.77
+      },
+      {
+        "localidad": "Ciudad Bolívar",
+        "registros": 17607,
+        "pct": 7.24
+      },
+      {
+        "localidad": "Puente Aranda",
+        "registros": 15833,
+        "pct": 6.51
+      },
+      {
+        "localidad": "San Cristóbal",
+        "registros": 12423,
+        "pct": 5.11
+      },
+      {
+        "localidad": "Fontibón",
+        "registros": 11902,
+        "pct": 4.9
+      },
+      {
+        "localidad": "Rafael Uribe Uribe",
+        "registros": 11731,
+        "pct": 4.82
+      },
+      {
+        "localidad": "Usaquén",
+        "registros": 10477,
+        "pct": 4.31
+      }
+    ]
+  },
+  "incidentes": {
+    "total_categorias": 27,
+    "principal": {
+      "tipo": "Heridos accidentales",
+      "registros": 60032,
+      "pct": 24.69
+    },
+    "top5": [
+      {
+        "tipo": "Heridos accidentales",
+        "registros": 60032,
+        "pct": 24.69
+      },
+      {
+        "tipo": "Evento respiratorio",
+        "registros": 25518,
+        "pct": 10.5
+      },
+      {
+        "tipo": "Inconsciente o paro cardiorrespiratorio",
+        "registros": 23486,
+        "pct": 9.66
+      },
+      {
+        "tipo": "Trastorno mental",
+        "registros": 22454,
+        "pct": 9.24
+      },
+      {
+        "tipo": "Enfermo",
+        "registros": 22234,
+        "pct": 9.14
+      }
+    ],
+    "kennedy_heridos_total": 12269,
+    "kennedy_heridos_07_09": 2719,
+    "kennedy_heridos_07_09_pct": 22.16
+  },
+  "prioridades": [
+    {
+      "prioridad": "Alta",
+      "registros": 122609,
+      "pct": 50.43
+    },
+    {
+      "prioridad": "Crítica",
+      "registros": 67611,
+      "pct": 27.81
+    },
+    {
+      "prioridad": "Media",
+      "registros": 27434,
+      "pct": 11.28
+    },
+    {
+      "prioridad": "Baja",
+      "registros": 15299,
+      "pct": 6.29
+    },
+    {
+      "prioridad": "Código 2 (sin equivalencia)",
+      "registros": 5744,
+      "pct": 2.36
+    },
+    {
+      "prioridad": "Código 1 (sin equivalencia)",
+      "registros": 2726,
+      "pct": 1.12
+    },
+    {
+      "prioridad": "Código 3 (sin equivalencia)",
+      "registros": 1081,
+      "pct": 0.44
+    },
+    {
+      "prioridad": "Código 4 (sin equivalencia)",
+      "registros": 628,
+      "pct": 0.26
+    }
+  ]
+}

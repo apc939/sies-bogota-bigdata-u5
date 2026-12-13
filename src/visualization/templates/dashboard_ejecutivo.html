@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIES 123 Bogotá · Dashboard Ejecutivo (Unidad 5)</title>
+  <style>$styles</style>
+  <script>$plotly_js</script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero-header">
+      <div>
+        <p class="hero-kicker">Universidad de La Sabana · Herramientas de Big Data · Unidad 5</p>
+        <h1>SIES 123 Bogotá · Monitoreo Ejecutivo de Emergencias (24 Meses)</h1>
+        <p class="hero-sub">
+          Periodo real consecutivo: Noviembre 2024 – Octubre 2026 (730 días calendario) ·
+          Registros de inicio de desplazamiento móvil sin ajuste poblacional.
+        </p>
+      </div>
+      <div class="badge-arch">
+        <strong>Backend:</strong> PySpark 3.5 + Prefect 3<br />
+        <strong>Fuente:</strong> Cubo Gold Pre-agregado
+      </div>
+    </header>
+
+    <section class="filters-card" aria-labelledby="filtros-titulo">
+      <search>
+        <form id="dashboard-filters" aria-labelledby="filtros-titulo">
+          <h2 id="filtros-titulo" style="margin:0 0 0.75rem;font-size:1rem;">Filtros Analíticos Sincronizados</h2>
+          <div class="filters-grid">
+            <div class="field">
+              <label for="f-ciclo">Ciclo / Periodo</label>
+              <select id="f-ciclo" name="ciclo"></select>
+            </div>
+            <div class="field">
+              <label for="f-localidad">Localidad (Bogotá)</label>
+              <select id="f-localidad" name="localidad"></select>
+            </div>
+            <div class="field">
+              <label for="f-tipo">Tipo de Incidente</label>
+              <select id="f-tipo" name="tipo"></select>
+            </div>
+            <div class="field">
+              <label for="f-prioridad">Prioridad Final</label>
+              <select id="f-prioridad" name="prioridad"></select>
+            </div>
+            <div class="actions-row">
+              <button type="button" id="btn-reset" class="btn btn-secondary">Restablecer</button>
+              <button type="button" id="btn-csv" class="btn btn-primary">Exportar CSV</button>
+            </div>
+          </div>
+          <p id="filter-status" class="status-bar" role="status" aria-live="polite"></p>
+        </form>
+      </search>
+    </section>
+
+    <section class="kpi-grid" aria-label="Indicadores clave de la selección">
+      <article class="kpi-card accent-burgundy">
+        <span class="kpi-label">Registros Seleccionados</span>
+        <strong class="kpi-value" id="kpi-registros">-</strong>
+        <span class="kpi-note" id="kpi-dias">-</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Promedio Diario Calendario</span>
+        <strong class="kpi-value" id="kpi-promedio">-</strong>
+        <span class="kpi-note">Incluye días sin registros en denominador</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Variación Interanual (YoY)</span>
+        <strong class="kpi-value" id="kpi-yoy">-</strong>
+        <span class="kpi-note">Año 2 vs. Año 1 (sobre selección activa)</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Localidades Activas</span>
+        <strong class="kpi-value" id="kpi-locs">-</strong>
+        <span class="kpi-note">Catálogo oficial 1–20</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Categorías de Incidente</span>
+        <strong class="kpi-value" id="kpi-tipos">-</strong>
+        <span class="kpi-note">Normalizadas sin inferencia</span>
+      </article>
+    </section>
+
+    <div id="empty-state" class="empty-banner" hidden>
+      No existen registros para la combinación de filtros seleccionada. Amplía el ciclo, localidad, tipo o prioridad, o pulsa <strong>Restablecer</strong>.
+    </div>
+
+    <section class="charts-grid" id="charts-section" aria-label="Visualizaciones ejecutivas">
+      <article class="chart-card full-width"><div id="chart-diario" class="chart-box"></div></article>
+      <article class="chart-card"><div id="chart-calor" class="chart-box"></div></article>
+      <article class="chart-card"><div id="chart-localidades" class="chart-box"></div></article>
+      <article class="chart-card"><div id="chart-tipos" class="chart-box"></div></article>
+      <article class="chart-card"><div id="chart-prioridades" class="chart-box"></div></article>
+      <article class="chart-card"><div id="chart-semana" class="chart-box"></div></article>
+      <article class="chart-card"><div id="chart-yoy" class="chart-box"></div></article>
+    </section>
+
+    <section class="table-card" aria-labelledby="tabla-resumen-titulo">
+      <h2 id="tabla-resumen-titulo">Resumen Mensual de la Selección Activa</h2>
+      <div tabindex="0" role="region" aria-labelledby="tabla-resumen-titulo" class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Mes (YYYY-MM)</th>
+              <th class="num">Días calendario</th>
+              <th class="num">Registros</th>
+              <th class="num">Promedio / día</th>
+              <th class="num">Participación (%)</th>
+            </tr>
+          </thead>
+          <tbody id="monthly-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="method-footer">
+      <strong>Nota metodológica:</strong> Datos oficiales de la Secretaría Distrital de Salud de Bogotá (Línea 123, 2024-11 a 2026-10) procesados en PySpark con Broadcast Joins, particionamiento Parquet <code>anio/mes</code> y almacenamiento en cubos Gold. Se excluyó el recurso CKAN duplicado <code>9b317edd</code>. Los códigos numéricos de prioridad 1–4 se reportan sin equivalencia inferida. Generado el $generated_at.
+    </footer>
+  </main>
+
+  <script>
+    const CUBE = $cube_json;
+    const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+    const REL_MONTHS = ["Nov", "Dic", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct"];
+    const PALETTE = ["#8C2438", "#233B55", "#0F766E", "#667D94", "#AF925B", "#B47481", "#8A8178", "#887C90"];
+    const PRIO_COLORS = {
+      "Crítica": "#8C2438",
+      "Alta": "#B65D69",
+      "Media": "#526F8D",
+      "Baja": "#0F766E",
+      "Código 1 (sin equivalencia)": "#64748B",
+      "Código 2 (sin equivalencia)": "#94A3B8",
+      "Código 3 (sin equivalencia)": "#CBD5E1",
+      "Código 4 (sin equivalencia)": "#CBD5E1",
+      "Sin dato": "#B5B8BC"
+    };
+
+    const selCiclo = document.getElementById("f-ciclo");
+    const selLoc = document.getElementById("f-localidad");
+    const selTipo = document.getElementById("f-tipo");
+    const selPrio = document.getElementById("f-prioridad");
+    const btnReset = document.getElementById("btn-reset");
+    const btnCsv = document.getElementById("btn-csv");
+
+    let currentMonthlyRows = [];
+
+    function populateSelect(el, options, allLabel) {
+      el.innerHTML = "";
+      const optAll = document.createElement("option");
+      optAll.value = "__ALL__";
+      optAll.textContent = allLabel;
+      el.appendChild(optAll);
+      for (const item of options) {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        el.appendChild(opt);
+      }
+    }
+
+    function initFilters() {
+      populateSelect(selCiclo, [CUBE.meta.year1_label, CUBE.meta.year2_label], "Todos (24 meses)");
+      populateSelect(selLoc, CUBE.dims.localidades, "Todas las localidades (20)");
+      populateSelect(selTipo, CUBE.dims.tipos, "Todos los tipos");
+      populateSelect(selPrio, CUBE.dims.prioridades, "Todas las prioridades");
+    }
+
+    function baseStyle(title, subtitle) {
+      return {
+        title: { text: title + "<br><sup>" + subtitle + "</sup>", font: { size: 15, color: "#233B55" }, x: 0.02 },
+        template: "plotly_white",
+        margin: { l: 55, r: 22, t: 74, b: 50 },
+        font: { family: "Inter, Arial, sans-serif", size: 11.5, color: "#182433" },
+        paper_bgcolor: "#FFFFFF",
+        plot_bgcolor: "#FFFFFF",
+        legend: { orientation: "h", y: -0.24, x: 0 }
+      };
+    }
+
+    function computeFiltered() {
+      const ciclo = selCiclo.value;
+      const locVal = selLoc.value;
+      const tipoVal = selTipo.value;
+      const prioVal = selPrio.value;
+
+      const locIdx = locVal === "__ALL__" ? -1 : CUBE.dims.localidades.indexOf(locVal);
+      const tipoIdx = tipoVal === "__ALL__" ? -1 : CUBE.dims.tipos.indexOf(tipoVal);
+      const prioIdx = prioVal === "__ALL__" ? -1 : CUBE.dims.prioridades.indexOf(prioVal);
+
+      const fechas = CUBE.dims.fechas;
+      const meses = CUBE.dims.meses;
+      const y1End = "2025-11-01";
+      const y1MesEnd = "2025-11";
+
+      const validDay = new Uint8Array(fechas.length);
+      const validMes = new Uint8Array(meses.length);
+      const activeDays = [];
+      const monthDaysCount = {};
+
+      for (let i = 0; i < fechas.length; i++) {
+        const d = fechas[i];
+        const ok = ciclo === "__ALL__" || (ciclo === CUBE.meta.year1_label ? d < y1End : d >= y1End);
+        if (ok) {
+          validDay[i] = 1;
+          activeDays.push(i);
+          const m = d.slice(0, 7);
+          monthDaysCount[m] = (monthDaysCount[m] || 0) + 1;
+        }
+      }
+      for (let i = 0; i < meses.length; i++) {
+        const m = meses[i];
+        validMes[i] = (ciclo === "__ALL__" || (ciclo === CUBE.meta.year1_label ? m < y1MesEnd : m >= y1MesEnd)) ? 1 : 0;
+      }
+
+      const dayTotals = new Int32Array(fechas.length);
+      const locTotals = new Int32Array(CUBE.dims.localidades.length);
+      const tipoTotals = new Int32Array(CUBE.dims.tipos.length);
+      const monthTotals = {};
+      const monthPrioTotals = {};
+      const allMonthForYoY = {};
+      const allMonthDaysForYoY = {};
+
+      for (let i = 0; i < fechas.length; i++) {
+        const m = fechas[i].slice(0, 7);
+        allMonthDaysForYoY[m] = (allMonthDaysForYoY[m] || 0) + 1;
+      }
+
+      let totalFiltered = 0;
+      let y1SubTotal = 0;
+      let y2SubTotal = 0;
+
+      const dc = CUBE.daily_cube;
+      for (let k = 0; k < dc.length; k++) {
+        const row = dc[k];
+        const dI = row[0], lI = row[1], tI = row[2], pI = row[3], cnt = row[4];
+        if (locIdx !== -1 && lI !== locIdx) continue;
+        if (tipoIdx !== -1 && tI !== tipoIdx) continue;
+        if (prioIdx !== -1 && pI !== prioIdx) continue;
+
+        const dStr = fechas[dI];
+        const mStr = dStr.slice(0, 7);
+        allMonthForYoY[mStr] = (allMonthForYoY[mStr] || 0) + cnt;
+        if (dStr < y1End) y1SubTotal += cnt; else y2SubTotal += cnt;
+
+        if (!validDay[dI]) continue;
+        dayTotals[dI] += cnt;
+        locTotals[lI] += cnt;
+        tipoTotals[tI] += cnt;
+        monthTotals[mStr] = (monthTotals[mStr] || 0) + cnt;
+        const pName = CUBE.dims.prioridades[pI];
+        if (!monthPrioTotals[pName]) monthPrioTotals[pName] = {};
+        monthPrioTotals[pName][mStr] = (monthPrioTotals[pName][mStr] || 0) + cnt;
+        totalFiltered += cnt;
+      }
+
+      const heatmap = Array.from({ length: 7 }, () => new Array(24).fill(0));
+      const hc = CUBE.hourly_cube;
+      for (let k = 0; k < hc.length; k++) {
+        const row = hc[k];
+        const mI = row[0], wd = row[1], hr = row[2], lI = row[3], tI = row[4], pI = row[5], cnt = row[6];
+        if (!validMes[mI]) continue;
+        if (locIdx !== -1 && lI !== locIdx) continue;
+        if (tipoIdx !== -1 && tI !== tipoIdx) continue;
+        if (prioIdx !== -1 && pI !== prioIdx) continue;
+        heatmap[wd][hr] += cnt;
+      }
+
+      return {
+        activeDays,
+        monthDaysCount,
+        dayTotals,
+        locTotals,
+        tipoTotals,
+        monthTotals,
+        monthPrioTotals,
+        allMonthForYoY,
+        allMonthDaysForYoY,
+        heatmap,
+        totalFiltered,
+        y1SubTotal,
+        y2SubTotal
+      };
+    }
+
+    function renderAll() {
+      const res = computeFiltered();
+      const total = res.totalFiltered;
+      const nDays = res.activeDays.length;
+      const avgDay = nDays ? (total / nDays) : 0;
+      const activeLocs = res.locTotals.filter(v => v > 0).length;
+      const activeTipos = res.tipoTotals.filter(v => v > 0).length;
+      const yoyPct = res.y1SubTotal > 0 ? ((res.y2SubTotal - res.y1SubTotal) / res.y1SubTotal) * 100 : 0;
+
+      document.getElementById("kpi-registros").textContent = total.toLocaleString("es-CO");
+      document.getElementById("kpi-dias").textContent = nDays + " días calendario en rango";
+      document.getElementById("kpi-promedio").textContent = avgDay.toFixed(1);
+      document.getElementById("kpi-yoy").textContent = (yoyPct >= 0 ? "+" : "") + yoyPct.toFixed(2) + "%";
+      document.getElementById("kpi-locs").textContent = String(activeLocs);
+      document.getElementById("kpi-tipos").textContent = String(activeTipos);
+
+      document.getElementById("filter-status").textContent =
+        "Mostrando " + total.toLocaleString("es-CO") + " registros en " + nDays + " días calendario.";
+
+      const emptyEl = document.getElementById("empty-state");
+      const chartsEl = document.getElementById("charts-section");
+      emptyEl.hidden = total > 0;
+      chartsEl.hidden = total === 0;
+
+      if (total > 0) {
+        // 1. Diario + promedio mensual
+        const xDays = [];
+        const yDays = [];
+        const yMonthAvg = [];
+        for (const dI of res.activeDays) {
+          const dStr = CUBE.dims.fechas[dI];
+          const mStr = dStr.slice(0, 7);
+          xDays.push(dStr);
+          yDays.push(res.dayTotals[dI]);
+          yMonthAvg.push((res.monthTotals[mStr] || 0) / (res.monthDaysCount[mStr] || 1));
+        }
+        Plotly.react("chart-diario", [
+          { x: xDays, y: yDays, type: "scatter", mode: "lines", name: "Volumen diario", line: { color: "#8C2438", width: 1.4 } },
+          { x: xDays, y: yMonthAvg, type: "scatter", mode: "lines", name: "Promedio mensual / día", line: { color: "#0F766E", width: 2.2, dash: "dash" } }
+        ], baseStyle("01 · Pulso diario (24 meses)", "Registros diarios y promedio calendario mensual"), { responsive: true, displaylogo: false });
+
+        // 2. Calor
+        Plotly.react("chart-calor", [{
+          z: res.heatmap,
+          x: Array.from({ length: 24 }, (_, i) => i),
+          y: DIAS,
+          type: "heatmap",
+          colorscale: [[0, "#FAF8F4"], [0.45, "#C7828C"], [1, "#8C2438"]]
+        }], {
+          ...baseStyle("02 · Ritmo semanal y horario", "Día de semana (Lun–Dom) vs. hora (0–23)"),
+          yaxis: { autorange: "reversed" },
+          xaxis: { dtick: 3, title: "Hora del día" }
+        }, { responsive: true, displaylogo: false });
+
+        // 3. Top 10 localidades
+        const locPairs = CUBE.dims.localidades
+          .map((name, i) => ({ name, val: res.locTotals[i] }))
+          .filter(r => r.val > 0)
+          .sort((a, b) => b.val - a.val)
+          .slice(0, 10)
+          .reverse();
+        Plotly.react("chart-localidades", [{
+          x: locPairs.map(r => r.val),
+          y: locPairs.map(r => r.name),
+          type: "bar",
+          orientation: "h",
+          marker: { color: "#8C2438" },
+          text: locPairs.map(r => r.val.toLocaleString("es-CO")),
+          textposition: "outside"
+        }], { ...baseStyle("03 · Concentración territorial", "Top 10 localidades por volumen"), margin: { l: 130, r: 50, t: 74, b: 44 } }, { responsive: true, displaylogo: false });
+
+        // 4. Treemap tipos
+        const tipoPairs = CUBE.dims.tipos
+          .map((name, i) => ({ name, val: res.tipoTotals[i], color: PALETTE[i % PALETTE.length] }))
+          .filter(r => r.val > 0)
+          .sort((a, b) => b.val - a.val);
+        let plotTipos = tipoPairs.slice(0, 12);
+        if (tipoPairs.length > 12) {
+          const rest = tipoPairs.slice(12).reduce((acc, r) => acc + r.val, 0);
+          plotTipos.push({ name: "Otros tipos", val: rest, color: "#A1A9B2" });
+        }
+        Plotly.react("chart-tipos", [{
+          type: "treemap",
+          labels: plotTipos.map(r => r.name),
+          parents: plotTipos.map(() => ""),
+          values: plotTipos.map(r => r.val),
+          marker: { colors: plotTipos.map(r => r.color) },
+          textinfo: "label+percent entry"
+        }], baseStyle("04 · Composición por tipo de incidente", "Doce categorías principales y resto"), { responsive: true, displaylogo: false });
+
+        // 5. Prioridades mensuales
+        const activeMonths = Object.keys(res.monthDaysCount).sort();
+        const prioTraces = [];
+        for (const pName of CUBE.dims.prioridades) {
+          const mapP = res.monthPrioTotals[pName] || {};
+          const vals = activeMonths.map(m => mapP[m] || 0);
+          if (vals.some(v => v > 0)) {
+            prioTraces.push({
+              x: activeMonths,
+              y: vals,
+              type: "scatter",
+              mode: "lines",
+              stackgroup: "one",
+              name: pName,
+              line: { width: 0.6, color: PRIO_COLORS[pName] || "#64748B" },
+              fillcolor: PRIO_COLORS[pName] || "#64748B"
+            });
+          }
+        }
+        Plotly.react("chart-prioridades", prioTraces, baseStyle("05 · Mezcla mensual por prioridad", "Códigos 1–4 preservados sin inferencia"), { responsive: true, displaylogo: false });
+
+        // 6. Boxplot día de semana
+        const boxTraces = DIAS.map((dName, wdTarget) => {
+          const vals = [];
+          for (const dI of res.activeDays) {
+            const dt = new Date(CUBE.dims.fechas[dI] + "T00:00:00");
+            const wd = (dt.getDay() + 6) % 7;
+            if (wd === wdTarget) vals.push(res.dayTotals[dI]);
+          }
+          return {
+            y: vals,
+            type: "box",
+            name: dName,
+            boxmean: true,
+            marker: { color: wdTarget < 5 ? "#8C2438" : "#0F766E" }
+          };
+        });
+        Plotly.react("chart-semana", boxTraces, baseStyle("06 · Variabilidad por día de la semana", "Mediana, rango intercuartílico y media"), { responsive: true, displaylogo: false });
+
+        // 7. Estacionalidad YoY
+        const y1Series = [], y2Series = [];
+        for (let idx = 1; idx <= 12; idx++) {
+          const mNum = ((10 + idx - 1) % 12) + 1;
+          const mPad = String(mNum).padStart(2, "0");
+          const ym1 = (mNum >= 11 ? "2024-" : "2025-") + mPad;
+          const ym2 = (mNum >= 11 ? "2025-" : "2026-") + mPad;
+          y1Series.push(res.allMonthDaysForYoY[ym1] ? (res.allMonthForYoY[ym1] || 0) / res.allMonthDaysForYoY[ym1] : null);
+          y2Series.push(res.allMonthDaysForYoY[ym2] ? (res.allMonthForYoY[ym2] || 0) / res.allMonthDaysForYoY[ym2] : null);
+        }
+        Plotly.react("chart-yoy", [
+          { x: REL_MONTHS, y: y1Series, type: "scatter", mode: "lines+markers", name: CUBE.meta.year1_label, line: { color: "#233B55", width: 2.4 } },
+          { x: REL_MONTHS, y: y2Series, type: "scatter", mode: "lines+markers", name: CUBE.meta.year2_label, line: { color: "#0F766E", width: 2.8 } }
+        ], baseStyle("07 · Estacionalidad Interanual (Año 1 vs. Año 2)", "Promedio diario por mes calendario (Nov–Oct)"), { responsive: true, displaylogo: false });
+      }
+
+      // Actualizar tabla resumen mensual accesible
+      const tbody = document.getElementById("monthly-table-body");
+      tbody.innerHTML = "";
+      currentMonthlyRows = [];
+      const sortedMonths = Object.keys(res.monthDaysCount).sort();
+      for (const m of sortedMonths) {
+        const dCount = res.monthDaysCount[m];
+        const mReg = res.monthTotals[m] || 0;
+        const mAvg = mReg / Math.max(1, dCount);
+        const pct = total > 0 ? (mReg / total) * 100 : 0;
+        currentMonthlyRows.push({ mes: m, dias: dCount, registros: mReg, promedio: mAvg.toFixed(2), pct: pct.toFixed(2) });
+
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          `<th>${m}</th>` +
+          `<td class="num" data-label="Días calendario">${dCount}</td>` +
+          `<td class="num" data-label="Registros">${mReg.toLocaleString("es-CO")}</td>` +
+          `<td class="num" data-label="Promedio / día">${mAvg.toFixed(1)}</td>` +
+          `<td class="num" data-label="Participación (%)">${pct.toFixed(2)}%</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    initFilters();
+    [selCiclo, selLoc, selTipo, selPrio].forEach(el => el.addEventListener("change", renderAll));
+    btnReset.addEventListener("click", () => {
+      selCiclo.value = "__ALL__";
+      selLoc.value = "__ALL__";
+      selTipo.value = "__ALL__";
+      selPrio.value = "__ALL__";
+      renderAll();
+    });
+    btnCsv.addEventListener("click", () => {
+      const header = "mes,dias_calendario,registros,promedio_diario,participacion_pct\n";
+      const body = currentMonthlyRows.map(r => `${r.mes},${r.dias},${r.registros},${r.promedio},${r.pct}`).join("\n");
+      const blob = new Blob([header + body], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sies_u5_resumen_seleccion.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    renderAll();
+  </script>
+</body>
+</html>

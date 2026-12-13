@@ -1,0 +1,20 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Heavy raw/intermediate Big Data lake layers (reproducible via pipeline)
+data/raw/
+data/staging/
+data/silver/
+data/quarantine/
+data/gold/parquet/
+logs/
+
+# OS & Editors
+.DS_Store
+.ipynb_checkpoints/
+*.swp
