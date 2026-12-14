@@ -10,7 +10,9 @@ import plotly.graph_objects as go
 
 from src.catalogs import TIPO_ALIASES
 from src.config import FIGURAS_DIR, GOLD_DIR, YEAR1_END_EXCLUSIVE, YEAR1_LABEL, YEAR2_LABEL
-from src.exceptions import DashboardExportError
+from src.exceptions import DashboardExportError, get_logger
+
+logger = get_logger(__name__)
 
 COLORES = {
     "tinta": "#233B55",
@@ -359,6 +361,10 @@ def export_gold_figures(
     exported: list[Path] = []
     for idx, (key, fig) in enumerate(figs.items(), start=1):
         out_path = out_dir / f"fig_u5_{idx:02d}_{key}.png"
-        fig.write_image(out_path, width=1120, height=560, scale=2)
-        exported.append(out_path)
+        try:
+            fig.write_image(out_path, width=1120, height=560, scale=2)
+            exported.append(out_path)
+        except Exception as exc:
+            logger.warning("Exportación PNG omitida para %s (entorno sin Chromium/Kaleido): %s", out_path.name, exc)
+            break
     return exported

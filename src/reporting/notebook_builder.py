@@ -59,7 +59,7 @@ def build_colab_notebook(output_path: Path | None = None) -> Path:
             "    subprocess.run(\n"
             "        [sys.executable, '-m', 'pip', 'install', '-q',\n"
             "         'pyspark>=3.5.0,<4.0.0', 'prefect>=3.0.0', 'polars>=1.0.0',\n"
-            "         'plotly>=5.24.0', 'kaleido>=0.2.1', 'ipywidgets>=8.1.0',\n"
+            "         'plotly>=6.1.0', 'kaleido>=1.0.0', 'ipywidgets>=8.1.0',\n"
             "         'python-pptx>=1.0.0', 'psutil>=6.0.0', 'pypdf>=4.0.0'],\n"
             "        check=True,\n"
             "    )\n\n"

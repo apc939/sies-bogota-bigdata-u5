@@ -393,7 +393,6 @@ def _export_benchmark_figures(payload: dict, figuras_dir: Path) -> None:
         width=980,
         height=440,
     )
-    fig1.write_image(figuras_dir / "fig_benchmark_motores_24m.png", scale=2)
 
     # Figura 2: Ablación de optimizaciones PySpark
     ab_map = [
@@ -421,7 +420,6 @@ def _export_benchmark_figures(payload: dict, figuras_dir: Path) -> None:
         width=980,
         height=440,
     )
-    fig2.write_image(figuras_dir / "fig_optimizaciones_spark.png", scale=2)
 
     # Figura 3: Escalabilidad 1x-8x
     sc = payload["scalability_1x_8x"]
@@ -470,4 +468,10 @@ def _export_benchmark_figures(payload: dict, figuras_dir: Path) -> None:
     )
     fig3.update_yaxes(title_text="Tiempo total (s)", secondary_y=False)
     fig3.update_yaxes(title_text="Throughput Spark (filas/s)", secondary_y=True)
-    fig3.write_image(figuras_dir / "fig_escalabilidad_1x_8x.png", scale=2)
+
+    try:
+        fig1.write_image(figuras_dir / "fig_benchmark_motores_24m.png", scale=2)
+        fig2.write_image(figuras_dir / "fig_optimizaciones_spark.png", scale=2)
+        fig3.write_image(figuras_dir / "fig_escalabilidad_1x_8x.png", scale=2)
+    except Exception as exc:
+        logger.warning("Exportación PNG de benchmarks omitida (entorno sin Chromium/Kaleido): %s", exc)
