@@ -78,14 +78,13 @@ flowchart LR
 ### Opción A — Ejecución en Google Colab (Entorno Oficial de Validación)
 > Este proyecto se valida en **Google Colab** (no Databricks), conforme a los lineamientos finales del curso (`repo_final_big_data.png`).
 
-1. Sube este repositorio a GitHub y compártelo con **`{GITHUB_SHARE_EMAIL}`**.
-2. Abre [`notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb`](notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb) en Google Colab.
-3. En la Celda 1, reemplaza `<USUARIO_GITHUB>` con tu usuario/organización de GitHub y ejecuta **Entorno de ejecución → Ejecutar todas**.
-4. El cuaderno instala dependencias faltantes, ejecuta el flujo **Prefect 3** completo, valida el plan físico de PySpark (`BroadcastHashJoin`), muestra los benchmarks y despliega el panel interactivo `ipywidgets`.
+1. Sube o clona el repositorio [`https://github.com/apc939/sies-bogota-bigdata-u5.git`](https://github.com/apc939/sies-bogota-bigdata-u5.git) (compartido con **`{GITHUB_SHARE_EMAIL}`**).
+2. Abre [`notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb`](notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb) en Google Colab y ejecuta **Entorno de ejecución → Ejecutar todas**.
+3. El cuaderno instala dependencias faltantes, ejecuta el flujo **Prefect 3** completo, valida el plan físico de PySpark (`BroadcastHashJoin`), muestra los benchmarks y despliega el panel interactivo `ipywidgets`.
 
 ### Opción B — Ejecución Local (Python 3.11 + OpenJDK 11)
 ```bash
-git clone https://github.com/<USUARIO_GITHUB>/sies-bogota-bigdata-u5.git
+git clone https://github.com/apc939/sies-bogota-bigdata-u5.git
 cd sies-bogota-bigdata-u5
 python3.11 -m venv .venv
 source .venv/bin/activate
@@ -120,9 +119,16 @@ pytest -v
 
 ## Evidencia Visual en Google Colab (no Databricks)
 
-> **Estado:** Ver [`docs/evidencias/README_CAPTURA_COLAB.md`](docs/evidencias/README_CAPTURA_COLAB.md) para adjuntar la captura real tras el `git push` inicial.
+Ejecución verificada en **Google Colab** (2 núcleos, `shuffle_partitions = 4`, aceleración `2.83x` Spark Opt vs. Naive y `0` OOM hasta `8x` = `1,945,056` filas):
 
-![Evidencia de ejecución exitosa del pipeline en Google Colab](docs/evidencias/colab_ejecucion_exitosa.png)
+### 1. Flujo End-to-End Prefect 3 y Benchmarks (24 Meses Reales)
+![Ejecución exitosa del flujo Prefect 3 y PySpark en Google Colab](docs/evidencias/colab_ejecucion_exitosa1.png)
+
+### 2. Auditoría de Calidad (24 Meses) y Plan Físico (`BroadcastHashJoin`)
+![Auditoría de conservación exacta y plan físico BroadcastHashJoin en Google Colab](docs/evidencias/colab_ejecucion_exitosa2.png)
+
+### 3. Dashboard Ejecutivo Interactivo (`ipywidgets` + Cubo Gold PySpark)
+![Dashboard Ejecutivo interactivo funcionando en Google Colab](docs/evidencias/colab_ejecucion_exitosa3.png)
 
 ---
 

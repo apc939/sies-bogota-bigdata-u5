@@ -83,7 +83,10 @@ def test_dashboard_html_notebook_script_and_readme():
     assert "Google Colab" in readme
     assert "hugofrancotr@gmail.com" in readme
     assert "Broadcast" in readme
-    assert "colab_ejecucion_exitosa.png" in readme
+    for idx in (1, 2, 3):
+        ev_name = f"colab_ejecucion_exitosa{idx}.png"
+        assert ev_name in readme
+        assert (DOCS_DIR / "evidencias" / ev_name).exists()
 
     nb_path = NOTEBOOKS_DIR / "Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb"
     nb = json.loads(nb_path.read_text(encoding="utf-8"))
