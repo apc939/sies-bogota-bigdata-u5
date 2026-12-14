@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 from src.ingestion.ckan_ingestor import harmonize_csv_to_staging
 from src.orchestration.prefect_pipeline import task_build_gold_cubes, task_curate_silver_spark
 from src.spark_pipeline.bronze_to_silver import run_bronze_to_silver
 from src.spark_pipeline.silver_to_gold import run_silver_to_gold
 from src.visualization.charts import aggregate_cube, build_seven_figures
+from src.visualization.colab_panel import create_colab_dashboard
 from src.visualization.html_dashboard import build_executive_dashboard_html
 
 
@@ -79,3 +81,26 @@ def test_cube_aggregation_seven_figures_and_html_dashboard(spark_session, tmp_pa
 def test_prefect_tasks_are_registered_prefect_objects():
     assert hasattr(task_curate_silver_spark, "fn")
     assert hasattr(task_build_gold_cubes, "fn")
+
+
+def test_colab_panel_renders_iframe_srcdoc_and_updates_on_filter_and_reset(tmp_path: Path):
+    cube_path = Path("data/gold/dashboard_cube.json")
+    assert cube_path.exists()
+    with patch("IPython.display.display"):
+        panel = create_colab_dashboard(cube_path=cube_path)
+
+    initial_html = panel["panel_html"].value
+    assert "<iframe" in initial_html
+    assert "srcdoc=" in initial_html
+    assert "SIES 123 Bogotá" in initial_html
+
+    panel["localidad"].value = "Kennedy"
+    kennedy_html = panel["panel_html"].value
+    assert kennedy_html != initial_html
+    assert "Localidades: &lt;strong&gt;1&lt;/strong&gt;" in kennedy_html
+
+    panel["reset"].click()
+    assert panel["localidad"].value == "Todas"
+    reset_html = panel["panel_html"].value
+    assert "Localidades: &lt;strong&gt;20&lt;/strong&gt;" in reset_html
+    assert "Registros: &lt;strong&gt;243,132&lt;/strong&gt;" in reset_html
