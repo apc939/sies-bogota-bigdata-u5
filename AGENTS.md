@@ -38,7 +38,7 @@ sies-bogota-bigdata-u5/
 │   ├── Reporte_Tecnico_Final_U5.pdf                 # Reporte Técnico consolidado U1–U5
 │   ├── Guion_Video_Sustentacion_U5.md               # Guion cronometrado 4/4/4 min (máx. 12 min)
 │   ├── figuras/                                     # Gráficos PNG de alta resolución
-│   └── evidencias/README_CAPTURA_COLAB.md           # Guía de evidencia visual Google Colab
+│   └── evidencias/colab_ejecucion_exitosa{1..3}.png  # Evidencias visuales reales en Google Colab
 └── presentacion/Sustentacion_Ejecutiva_U5.pptx      # Presentación ejecutiva 16:9 (13 diapositivas)
 ```
 

@@ -81,7 +81,8 @@ def test_dashboard_html_notebook_script_and_readme():
 
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "Google Colab" in readme
-    assert "hugofrancotr@gmail.com" in readme
+    assert "https://github.com/apc939/sies-bogota-bigdata-u5.git" in readme
+    assert "hugofrancotr@gmail.com" not in readme
     assert "Broadcast" in readme
     for idx in (1, 2, 3):
         ev_name = f"colab_ejecucion_exitosa{idx}.png"

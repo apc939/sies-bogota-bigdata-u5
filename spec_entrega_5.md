@@ -38,7 +38,7 @@ Consolidar el proyecto integrador de **Herramientas de Big Data** (SIES / Línea
 - **Escalabilidad**: Ensayo controlado `1x`, `2x`, `4x`, `8x` (hasta ~1.85M filas) sin errores de memoria.
 - **Entregables finales (alineados con `repo_final_big_data.png` y Guía U5)**:
   1. `README.md` con instrucciones de despliegue Colab/Local, justificación técnica y sección de evidencia visual en **Google Colab (no Databricks)**.
-  2. Código modular ejecutable en Google Colab (`notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb`) y orquestado con Prefect (`src/orchestration/prefect_pipeline.py`), listo en GitHub para compartir a `hugofrancotr@gmail.com`.
+  2. Código modular ejecutable en Google Colab (`notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb`) y orquestado con Prefect (`src/orchestration/prefect_pipeline.py`), publicado en GitHub (`github.com/apc939/sies-bogota-bigdata-u5`).
   3. Reporte Técnico PDF (`docs/Reporte_Tecnico_Final_U5.pdf`).
   4. Dashboard Ejecutivo interactivo (`dashboard/Dashboard_Ejecutivo_SIES_U5.html` + panel Colab `ipywidgets`) alimentado por cubos Gold de PySpark, con filtros dinámicos y 7 vistas (6 de U4 + comparativo interanual YoY).
   5. Presentación (`presentacion/Sustentacion_Ejecutiva_U5.pptx`) y guion cronometrado de video (`docs/Guion_Video_Sustentacion_U5.md`) en estructura 4 / 4 / 4 min (máx. 12 min).

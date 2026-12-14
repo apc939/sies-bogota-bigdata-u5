@@ -30,9 +30,9 @@ flowchart LR
 ### Opción A — Ejecución en Google Colab (Entorno Oficial de Validación)
 > Este proyecto se valida en **Google Colab** (no Databricks), conforme a los lineamientos finales del curso (`repo_final_big_data.png`).
 
-1. Sube o clona el repositorio [`https://github.com/apc939/sies-bogota-bigdata-u5.git`](https://github.com/apc939/sies-bogota-bigdata-u5.git) (compartido con **`hugofrancotr@gmail.com`**).
-2. Abre [`notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb`](notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb) en Google Colab y ejecuta **Entorno de ejecución → Ejecutar todas**.
-3. El cuaderno instala dependencias faltantes, ejecuta el flujo **Prefect 3** completo, valida el plan físico de PySpark (`BroadcastHashJoin`), muestra los benchmarks y despliega el panel interactivo `ipywidgets`.
+1. Abre [`notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb`](notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb) en Google Colab (desde el repositorio [`https://github.com/apc939/sies-bogota-bigdata-u5.git`](https://github.com/apc939/sies-bogota-bigdata-u5.git)).
+2. Ejecuta **Entorno de ejecución → Ejecutar todas**.
+3. El cuaderno instala las dependencias necesarias, ejecuta el flujo **Prefect 3** completo, valida el plan físico de PySpark (`BroadcastHashJoin`), muestra los benchmarks y despliega el panel interactivo `ipywidgets`.
 
 ### Opción B — Ejecución Local (Python 3.11 + OpenJDK 11)
 ```bash

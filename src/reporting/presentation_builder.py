@@ -278,7 +278,7 @@ def build_executive_presentation(
     _add_bullets(s13, 0.7, 1.6, 12.0, 4.8, [
         "Cumplimiento integral U1–U5: Pipeline modular Python 3.11 + PySpark 3.5 + Prefect 3 validado mediante suite pytest.",
         "Portabilidad comprobada: Ejecución sin errores de memoria en Google Colab (evidencia documentada en README.md).",
-        "Entregables completos en repositorio compartido a hugofrancotr@gmail.com: código, notebook, Dashboard HTML, Reporte PDF y presentación.",
+        "Entregables completos en el repositorio GitHub (github.com/apc939/sies-bogota-bigdata-u5): código, notebook Colab, Dashboard HTML, Reporte PDF y presentación.",
     ], font_size=17)
     _add_notes(s13, "11:20–12:00 · Cierre agradeciendo y recordando ubicación del repositorio y entregables.")
 
