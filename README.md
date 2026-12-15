@@ -28,7 +28,7 @@ flowchart LR
 ## Instrucciones de Despliegue y Ejecución
 
 ### Opción A — Ejecución en Google Colab (Entorno Oficial de Validación)
-> Este proyecto se valida en **Google Colab** (no Databricks), conforme a los lineamientos finales del curso (`repo_final_big_data.png`).
+> Este proyecto se valida en **Google Colab**, conforme a los lineamientos finales del curso (`repo_final_big_data.png`).
 
 1. Abre [`notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb`](notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb) en Google Colab (desde el repositorio [`https://github.com/apc939/sies-bogota-bigdata-u5.git`](https://github.com/apc939/sies-bogota-bigdata-u5.git)).
 2. Ejecuta **Entorno de ejecución → Ejecutar todas**.
