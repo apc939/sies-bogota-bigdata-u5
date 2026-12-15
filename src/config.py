@@ -45,7 +45,7 @@ AUTHORS = [
     "Luis Felipe Mora Lobo",
     "John David Gonzalez Alzate",
 ]
-INSTITUTION = "Universidad de La Sabana · Maestría en Analítica Aplicada"
+INSTITUTION = "Universidad de La Sabana"
 COURSE_NAME = "Herramientas de Big Data"
 PROFESSOR_NAME = "Hugo Franco Triana"
 GITHUB_SHARE_EMAIL = "hugofrancotr@gmail.com"

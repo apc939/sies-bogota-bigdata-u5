@@ -295,8 +295,7 @@ def _build_report_html(
   <p class="cover-block">
     {authors_html}<br /><br />
     Universidad de La Sabana<br />
-    Maestría en Analítica Aplicada<br />
-    {COURSE_NAME}<br />
+    Curso {COURSE_NAME}<br />
     {PROFESSOR_NAME}<br />
     14 de diciembre de 2026
   </p>

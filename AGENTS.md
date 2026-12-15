@@ -1,7 +1,7 @@
 # AGENTS.md — Unidad 5: Caso Práctico Integrado Final (`sies-bogota-bigdata-u5`)
 
 ## 1. Propósito y Principios de Ingeniería
-Este repositorio implementa el sistema productivo End-to-End de analítica de emergencias **SIES / Línea 123 Bogotá** (Universidad de La Sabana, Maestría en Analítica Aplicada — Herramientas de Big Data, Prof. Hugo Franco Triana), consolidando la evolución U1 → U5 bajo tres principios:
+Este repositorio implementa el sistema productivo End-to-End de analítica de emergencias **SIES / Línea 123 Bogotá** (Universidad de La Sabana · Curso Herramientas de Big Data, Prof. Hugo Franco Triana), consolidando la evolución U1 → U5 bajo tres principios:
 1. **Spec-Driven Development (SDD)**: Toda arquitectura, esquema, contrato y criterio de aceptación está especificado en `spec_entrega_5.md`.
 2. **Test-Driven Development (TDD)**: Toda etapa del pipeline (ingesta, schema drift, Broadcast Joins, particionamiento, equivalencia multi-motor, flujo Prefect, HTML dashboard, PDF y PPTX) está cubierta por `tests/` y verificada con `pytest`.
 3. **AI-Ready & Human-Ready**: Código modular en `src/`, excepciones de dominio explícitas, logging estructurado y trazabilidad continua en `checklist.md` y `bitacoraprogreso.md`.

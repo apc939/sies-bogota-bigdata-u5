@@ -1,6 +1,6 @@
 # SIES 123 Bogotá · Sistema End-to-End de Analítica de Emergencias (Unidad 5)
 
-**Universidad de La Sabana · Maestría en Analítica Aplicada** · **Herramientas de Big Data** · Docente: **Hugo Franco Triana**  
+**Universidad de La Sabana** · **Herramientas de Big Data** · Docente: **Hugo Franco Triana**  
 **Integrantes:** Andres Eduardo Parra Charris, Cristian Alonso Cardona Vega, John Harold Diaz Gonzalez, Luis Felipe Mora Lobo, John David Gonzalez Alzate
 
 Sistema productivo End-to-End que endurece y escala el prototipo de Unidad 4 hacia una arquitectura modular en **PySpark 3.5 + Prefect 3**, procesando **24 meses reales consecutivos** (`2024-11` a `2026-10`) de despachos móviles de la Línea 123 de Bogotá y alimentando un **Dashboard Ejecutivo Dual** (HTML interactivo standalone + panel en **Google Colab**).
