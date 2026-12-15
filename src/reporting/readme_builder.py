@@ -139,9 +139,10 @@ Ejecución verificada en **Google Colab** (2 núcleos, `shuffle_partitions = 4`,
 | Pipeline Orquestado | [`src/orchestration/prefect_pipeline.py`](src/orchestration/prefect_pipeline.py) | Flujo `@flow` / `@task` Prefect 3 end-to-end |
 | Notebook Google Colab | [`notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb`](notebooks/Unidad_5_SIES_Pipeline_EndToEnd_Colab.ipynb) | Ejecución completa + panel `ipywidgets` en Colab |
 | Dashboard Ejecutivo | [`dashboard/Dashboard_Ejecutivo_SIES_U5.html`](dashboard/Dashboard_Ejecutivo_SIES_U5.html) | Tablero HTML standalone con 4 filtros y 7 gráficos Plotly |
-| Reporte Técnico PDF | [`docs/Reporte_Tecnico_Final_U5.pdf`](docs/Reporte_Tecnico_Final_U5.pdf) | Consolidado técnico U1–U5, benchmarks, escalabilidad e insights 24M |
-| Presentación Ejecutiva | [`presentacion/Sustentacion_Ejecutiva_U5.pptx`](presentacion/Sustentacion_Ejecutiva_U5.pptx) | 13 diapositivas 16:9 estructuradas en 4 / 4 / 4 min |
-| Guion de Video | [`docs/Guion_Video_Sustentacion_U5.md`](docs/Guion_Video_Sustentacion_U5.md) | Guion cronometrado para grabación (máx. 12 min) |
+| Reporte Técnico PDF | [`docs/Reporte_Tecnico_Final_U5.pdf`](docs/Reporte_Tecnico_Final_U5.pdf) | Consolidado técnico APA 7 (U1–U5), benchmarks, escalabilidad e insights 24M |
+| Presentación Ejecutiva | [`presentacion/Sustentacion_Ejecutiva_U5.pptx`](presentacion/Sustentacion_Ejecutiva_U5.pptx) | 15 diapositivas 16:9 autocontenidas con capturas reales (4 / 4 / 4 min) |
+| Video de Sustentación | [`presentacion/Video_sustentacion_ejecutiva.mp4`](presentacion/Video_sustentacion_ejecutiva.mp4) | Sustentación ejecutiva grabada (`31 MB`, máx. 12 min) |
+| Guion de Video | [`docs/Guion_Video_Sustentacion_U5.md`](docs/Guion_Video_Sustentacion_U5.md) | Guion cronometrado de referencia (máx. 12 min) |
 | Suite TDD | [`tests/`](tests/) | Pruebas automatizadas `pytest` de ingesta, Spark, Prefect y entregables |
 """
     target.write_text(content, encoding="utf-8")
