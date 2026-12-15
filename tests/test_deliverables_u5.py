@@ -56,11 +56,13 @@ def test_pdf_report_deliverable_valid_and_populated():
     assert "Google Colab" in full_text
 
 
-def test_pptx_presentation_has_13_slides_and_4_4_4_structure():
+def test_pptx_presentation_has_15_slides_and_4_4_4_structure():
     pptx_path = PRESENTACION_DIR / "Sustentacion_Ejecutiva_U5.pptx"
     assert pptx_path.exists() and pptx_path.stat().st_size > 100_000
     prs = Presentation(str(pptx_path))
-    assert len(prs.slides) == 13
+    assert len(prs.slides) == 15
+    for shot in ("dash_vista_general_24m.png", "dash_filtro_anio2.png", "dash_filtro_kennedy_heridos.png"):
+        assert (DOCS_DIR / "evidencias" / shot).exists()
     all_text = "\n".join(
         shape.text
         for slide in prs.slides

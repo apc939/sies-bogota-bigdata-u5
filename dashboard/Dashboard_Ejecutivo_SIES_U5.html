@@ -4094,7 +4094,7 @@ return Plotly;
     </section>
 
     <footer class="method-footer">
-      <strong>Nota metodológica:</strong> Datos oficiales de la Secretaría Distrital de Salud de Bogotá (Línea 123, 2024-11 a 2026-10) procesados en PySpark con Broadcast Joins, particionamiento Parquet <code>anio/mes</code> y almacenamiento en cubos Gold. Se excluyó el recurso CKAN duplicado <code>9b317edd</code>. Los códigos numéricos de prioridad 1–4 se reportan sin equivalencia inferida. Generado el 2026-12-13 17:55.
+      <strong>Nota metodológica:</strong> Datos oficiales de la Secretaría Distrital de Salud de Bogotá (Línea 123, 2024-11 a 2026-10) procesados en PySpark con Broadcast Joins, particionamiento Parquet <code>anio/mes</code> y almacenamiento en cubos Gold. Se excluyó el recurso CKAN duplicado <code>9b317edd</code>. Los códigos numéricos de prioridad 1–4 se reportan sin equivalencia inferida. Generado el 2026-12-14 18:58.
     </footer>
   </main>
 
@@ -4430,7 +4430,24 @@ return Plotly;
       }
     }
 
+    function applyQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const map = [
+        ["ciclo", selCiclo],
+        ["localidad", selLoc],
+        ["tipo", selTipo],
+        ["prioridad", selPrio],
+      ];
+      for (const [key, sel] of map) {
+        const val = params.get(key);
+        if (!val) continue;
+        const opt = Array.from(sel.options).find(o => o.value === val || o.textContent === val);
+        if (opt) sel.value = opt.value;
+      }
+    }
+
     initFilters();
+    applyQueryParams();
     [selCiclo, selLoc, selTipo, selPrio].forEach(el => el.addEventListener("change", renderAll));
     btnReset.addEventListener("click", () => {
       selCiclo.value = "__ALL__";

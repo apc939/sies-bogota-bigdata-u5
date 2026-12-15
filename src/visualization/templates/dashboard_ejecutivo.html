@@ -452,7 +452,24 @@
       }
     }
 
+    function applyQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const map = [
+        ["ciclo", selCiclo],
+        ["localidad", selLoc],
+        ["tipo", selTipo],
+        ["prioridad", selPrio],
+      ];
+      for (const [key, sel] of map) {
+        const val = params.get(key);
+        if (!val) continue;
+        const opt = Array.from(sel.options).find(o => o.value === val || o.textContent === val);
+        if (opt) sel.value = opt.value;
+      }
+    }
+
     initFilters();
+    applyQueryParams();
     [selCiclo, selLoc, selTipo, selPrio].forEach(el => el.addEventListener("change", renderAll));
     btnReset.addEventListener("click", () => {
       selCiclo.value = "__ALL__";
